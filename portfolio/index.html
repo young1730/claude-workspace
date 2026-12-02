@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Young — Marketing Specialist</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6b6b70;
+    --line: #e6e6e3;
+    --accent: #0f766e;
+    --accent-soft: #e6f2f0;
+    --radius: 14px;
+    --max: 1040px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416;
+      --surface: #1d1d20;
+      --text: #ececee;
+      --muted: #9a9aa0;
+      --line: #2e2e33;
+      --accent: #5eead4;
+      --accent-soft: #1f2f2d;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* 상단 메뉴 */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 800; letter-spacing: -0.02em; font-size: 1.1rem; }
+  .logo span { color: var(--accent); }
+  .nav ul { display: flex; gap: 24px; list-style: none; font-size: 0.92rem; color: var(--muted); }
+  .nav ul a:hover { color: var(--text); }
+
+  /* 소개 */
+  .hero { padding: 96px 0 64px; }
+  .eyebrow {
+    display: inline-block; font-size: 0.82rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { margin-top: 20px; font-size: 1.12rem; color: var(--muted); max-width: 620px; }
+  .hero .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+    border: 1px solid var(--line); background: var(--surface);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  /* 핵심 성과 */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .stat b { display: block; font-size: 1.8rem; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
+  .stat span { font-size: 0.88rem; color: var(--muted); }
+
+  /* 섹션 공통 */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 36px; }
+  .sec-head small { color: var(--accent); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sec-head h2 { font-size: 1.9rem; letter-spacing: -0.02em; margin-top: 4px; }
+
+  /* 경력 */
+  .timeline { display: grid; gap: 20px; }
+  .job {
+    display: grid; grid-template-columns: 200px 1fr; gap: 28px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
+  }
+  .job .when { color: var(--muted); font-size: 0.9rem; }
+  .job .when .tag {
+    display: inline-block; margin-top: 8px; font-size: 0.78rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px;
+  }
+  .job h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
+  .job .role { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .job ul { list-style: none; display: grid; gap: 8px; }
+  .job li { position: relative; padding-left: 18px; font-size: 0.97rem; }
+  .job li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .job li strong { color: var(--accent); font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; }
+
+  /* 스킬 */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .skill h4 { font-size: 0.98rem; margin-bottom: 10px; }
+  .certs { margin-top: 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; list-style: none; }
+  .certs li { font-size: 0.95rem; padding: 12px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 12px; }
+  .certs li span { color: var(--muted); white-space: nowrap; }
+
+  /* 연락처 */
+  .contact-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+    padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .contact-box h2 { font-size: 1.9rem; letter-spacing: -0.02em; line-height: 1.3; }
+  .contact-box p { color: var(--muted); margin-top: 12px; }
+  .contact-list { list-style: none; display: grid; gap: 10px; }
+  .contact-list a {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .contact-list a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .contact-list .label { font-size: 0.82rem; color: var(--muted); min-width: 72px; }
+  .contact-list .value { font-weight: 600; font-size: 0.95rem; text-align: right; overflow-wrap: anywhere; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+  /* 반응형 */
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .skills { grid-template-columns: repeat(2, 1fr); }
+    .job { grid-template-columns: 1fr; gap: 12px; }
+    .contact-box { grid-template-columns: 1fr; padding: 32px; }
+  }
+  @media (max-width: 560px) {
+    .nav ul { display: none; }
+    .hero { padding: 64px 0 48px; }
+    .stats { gap: 10px; }
+    .stat { padding: 16px; }
+    .stat b { font-size: 1.45rem; }
+    .skills, .certs { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+    .job, .contact-box { padding: 22px; }
+    .contact-list a { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .contact-list .value { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Young<span>.</span></a>
+    <ul>
+      <li><a href="#career">경력</a></li>
+      <li><a href="#skills">스킬</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 소개 -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Marketing Specialist · B2B SaaS Growth</span>
+      <h1>숫자로 증명하는<br><em>그로스 마케터</em> Young입니다.</h1>
+      <p class="lead">퍼포먼스 마케팅, SEO, 마케팅 자동화를 하나로 연결해 성장을 만듭니다. B2B SaaS와 DTC 브랜드에서 7년 넘게 데이터 기반으로 일해 왔습니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">연락하기</a>
+        <a class="btn" href="#career">경력 보기 ↓</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>−38%</b><span>유입 CPL 절감 (6개월)</span></div>
+        <div class="stat"><b>3.4%</b><span>유료 전환율 (기존 2.1%)</span></div>
+        <div class="stat"><b>2.3배</b><span>오가닉 트래픽 증가</span></div>
+        <div class="stat"><b>12만</b><span>인스타그램 팔로워 (기존 2.5만)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 경력 -->
+  <section id="career">
+    <div class="wrap">
+      <div class="sec-head">
+        <small>Career</small>
+        <h2>경력 사항</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="when">2022.03 – 현재<br><span class="tag">B2B SaaS · 시리즈 A</span></div>
+          <div>
+            <h3>주식회사 테크노바</h3>
+            <p class="role">마케팅 매니저</p>
+            <ul>
+              <li>Google·Meta·Naver 광고 월 5천만 원 규모 퍼포먼스 마케팅 총괄</li>
+              <li>유입 CPL <strong>38% 절감</strong>, 유료 전환율 2.1% → <strong>3.4%</strong> 개선</li>
+              <li>SEO 전략으로 핵심 키워드 27개 10위권 진입, 오가닉 트래픽 <strong>2.3배</strong></li>
+              <li>뉴스레터 구독자 8,000명 확보, HubSpot 자동화 워크플로우 <strong>12종</strong> 구축</li>
+            </ul>
+            <div class="chips"><span class="chip">GA4</span><span class="chip">Amplitude</span><span class="chip">HubSpot</span><span class="chip">Looker Studio</span></div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">2019.03 – 2022.02<br><span class="tag">DTC 뷰티 브랜드</span></div>
+          <div>
+            <h3>주식회사 리브랜드</h3>
+            <p class="role">마케팅 어시스턴트</p>
+            <ul>
+              <li>인스타그램 브랜드 계정 팔로워 2.5만 → <strong>12만</strong> 성장 (3년)</li>
+              <li>인플루언서 캠페인 14건 진행, 평균 ROAS <strong>4.2배</strong></li>
+              <li>시즌 한정 라인 포함 신제품 런칭 캠페인 6건 기획·집행</li>
+              <li>프리랜서 디자이너 3명과 협업하며 제작 일정 관리</li>
+            </ul>
+            <div class="chips"><span class="chip">Instagram</span><span class="chip">인플루언서</span><span class="chip">캠페인 기획</span></div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">2024<br><span class="tag">대표 프로젝트</span></div>
+          <div>
+            <h3>AI 도구 기반 마케팅 생산성 개선</h3>
+            <p class="role">설계 · 구축 · 사내 세미나 발표</p>
+            <ul>
+              <li>GPT-4 API를 활용한 블로그 초안 생성 파이프라인 설계</li>
+              <li>주간 콘텐츠 산출량 <strong>3배</strong> 증가</li>
+              <li>구축 경험을 사내 세미나에서 발표해 팀 전체로 확산</li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">OpenAI API</span><span class="chip">Notion API</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 스킬 -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <small>Skills</small>
+        <h2>보유 스킬 · 자격증</h2>
+      </div>
+      <div class="skills">
+        <div class="skill"><h4>퍼포먼스 마케팅</h4><div class="chips"><span class="chip">Google Ads</span><span class="chip">Meta Ads</span><span class="chip">Naver Search</span><span class="chip">Kakao Moment</span></div></div>
+        <div class="skill"><h4>데이터 분석</h4><div class="chips"><span class="chip">GA4</span><span class="chip">Amplitude</span><span class="chip">Hotjar</span><span class="chip">Looker Studio</span><span class="chip">Tableau</span></div></div>
+        <div class="skill"><h4>마케팅 오토메이션</h4><div class="chips"><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Zapier</span></div></div>
+        <div class="skill"><h4>콘텐츠 · SEO</h4><div class="chips"><span class="chip">카피라이팅</span><span class="chip">SEO 최적화</span><span class="chip">Ahrefs</span><span class="chip">Notion</span><span class="chip">Figma</span></div></div>
+        <div class="skill"><h4>기술 역량</h4><div class="chips"><span class="chip">Excel 고급</span><span class="chip">SQL 기초</span><span class="chip">Python (pandas)</span></div></div>
+        <div class="skill"><h4>언어</h4><div class="chips"><span class="chip">한국어 (원어민)</span><span class="chip">영어 (비즈니스, TOEIC 925)</span></div></div>
+      </div>
+      <ul class="certs">
+        <li>Google Ads Certified — Search, Display <span>2024</span></li>
+        <li>Google Analytics Individual Qualification <span>2023</span></li>
+        <li>HubSpot Inbound Marketing Certified <span>2023</span></li>
+        <li>패스트캠퍼스 Growth Marketing 부트캠프 <span>2020</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 연락처 -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <small style="color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.08em;">CONTACT</small>
+          <h2>함께 성장을<br>만들어 보고 싶다면</h2>
+          <p>B2B SaaS 그로스, PLG, AI 기반 콘텐츠 자동화에 관심이 많습니다. 편하게 연락 주세요.</p>
+        </div>
+        <ul class="contact-list">
+          <li><a href="mailto:soomin.kim@example.com"><span class="label">이메일</span><span class="value">soomin.kim@example.com</span></a></li>
+          <li><a href="tel:01012345678"><span class="label">전화</span><span class="value">010-1234-5678</span></a></li>
+          <li><a href="https://soomin.example.com" target="_blank" rel="noopener"><span class="label">포트폴리오</span><span class="value">soomin.example.com ↗</span></a></li>
+          <li><a href="https://linkedin.com/in/soomin-kim" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="value">in/soomin-kim ↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Young · 서울 마포구</div>
+</footer>
+
+</body>
+</html>
