@@ -107,3 +107,24 @@
 - [x] 5. main으로 돌아와 머지: `git merge dark-mode`
 - [x] 6. GitHub 업로드: `git push origin main` → GitHub에서 확인
 - [x] 7. `progress.md`에 기록
+
+---
+
+## 2026-12-03 — 포트폴리오 웹 배포 준비 (완료 · Vercel 배포는 사용자가 직접)
+
+목표: Vercel에서 바로 배포할 수 있게 준비. **배포 자체는 사용자가 직접** 진행.
+핵심 원칙: 저장소 전체가 아니라 **`portfolio/` 폴더만 공개**되게 한다 (CLAUDE.md·resume.pdf·작업 기록 노출 방지).
+
+- [x] 1. 연락처 정리 — 지금은 예시 값(example.com, 010-1234-5678, 모르는 사람일 수 있는 LinkedIn 주소)
+  - 사용자 선택: **연락처 칸 빼기** (섹션·연락하기 버튼·메뉴 링크)
+- [x] 2. `portfolio/index.html` 머리 부분 보강
+  - 페이지 설명(검색 결과에 보이는 문구), 링크 미리보기(카톡·슬랙 등에 공유할 때 제목·설명)
+  - 탭 아이콘(favicon): `portfolio/favicon.svg` 새 파일
+- [x] 3. `portfolio/404.html` 새 파일 — 없는 주소로 들어오면 보이는 안내 페이지 (같은 디자인·다크모드)
+- [x] 4. `portfolio/vercel.json` 새 파일 — 보안 헤더(다른 사이트가 몰래 내 페이지를 끼워 넣는 것 방지 등), 주소 정리
+- [~] 5. ~~`.vercelignore` 안전장치~~ → **취소**: Vercel 문서에서 Git 배포·Root Directory와 함께 쓸 때 동작이 확인 안 됨 (잘못 해석되면 빈 사이트 배포 위험). 대신 DEPLOY.md에 배포 후 `/CLAUDE.md`·`/docs/resume.pdf` 404 점검 단계로 대체
+- [x] 6. `DEPLOY.md` 새 파일 — Vercel 직접 배포 단계별 안내 (초보자용, 화면에서 뭘 누르는지)
+  - 핵심 설정: Root Directory = `portfolio`, Framework = Other, 빌드 명령 없음
+  - 배포 후 점검: `/CLAUDE.md`, `/docs/resume.pdf` 주소가 404인지 확인
+- [x] 7. 확인: 브라우저 캡처(본문·404), `vercel.json` 형식 검사
+- [x] 8. 커밋 → GitHub 업로드 (Vercel은 GitHub에서 파일을 가져가므로 필요) → README·progress 기록

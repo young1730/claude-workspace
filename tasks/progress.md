@@ -59,4 +59,21 @@
   - 휴대폰에서는 메뉴 글자는 숨고 버튼만 보임
 - 확인: Edge headless로 PC 1366px / 휴대폰 390px × 다크·라이트 캡처 4장, 버튼 클릭 테스트(아이콘 전환·저장 정상)
 - 커밋 c6fd95c (포트폴리오) + 작업 기록 커밋. `docs/resume.pdf` 변경은 출처 확인 전이라 커밋 안 함
-- `dark-mode` 브랜치는 내 컴퓨터에 남겨둠 (삭제 여부 사용자 확인 필요)
+- `dark-mode` 브랜치는 내 컴퓨터에 남겨둠 → 이후 삭제함 (아래 참고)
+
+## 2026-12-03 — 정리
+
+- `dark-mode` 브랜치 삭제 (`git branch -d`, main에 머지된 것 확인 후 안전 삭제)
+- `portfolio/_preview/` 캡처 사진 6개 → **휴지통으로 이동** (필요하면 휴지통에서 복원 가능)
+  - `.gitignore`·README의 `_preview` 항목은 다음 캡처 때를 위해 유지
+- `docs/resume.pdf` 변경은 GitHub에 올리지 않기로 함 (사용자 결정) → `git status`에 계속 "수정됨"으로 보이는 건 정상
+
+## 2026-12-03 — 포트폴리오 웹 배포 준비 (Vercel)
+
+- 연락처 섹션·'연락하기' 버튼·메뉴 '연락처' 제거 (예시 값이었고 LinkedIn 링크가 모르는 사람일 수 있어서, 사용자 선택). '경력 보기'를 메인 버튼으로, '스킬 보기' 추가
+- `index.html` 머리 보강: 페이지 설명, 링크 공유 미리보기(og:title/description), theme-color, 탭 아이콘
+- 새 파일: `portfolio/favicon.svg`, `portfolio/404.html`(다크/라이트 따라감), `portfolio/vercel.json`(cleanUrls, 보안 헤더 5개), `DEPLOY.md`(초보자용 배포 안내)
+- `.vercelignore` 안전장치는 **취소** — Vercel 공식 문서에서 Git 배포·Root Directory와 함께 쓸 때 동작 확인 안 됨. 대신 DEPLOY.md에 배포 후 `/CLAUDE.md`·`/docs/resume.pdf` 404 점검 단계
+- 공식 문서 미확인: 정적 사이트에서 `404.html` 자동 사용 여부 → 배포 후 점검 목록에 포함
+- 확인: vercel.json 형식 OK, 캡처(첫 화면·전체·404·아이콘) 정상, 예시 연락처 0건
+- README 폴더 구조·설명 표 업데이트
