@@ -15,6 +15,7 @@ claude-workspace/
 ├── 📘 README.md              폴더 안내도 (지금 보는 문서)
 ├── 🤖 CLAUDE.md              Claude Code가 자동으로 읽는 규칙서
 ├── 🚨 SECURITY.md            키 노출 시 비상 매뉴얼
+├── 🚀 DEPLOY.md              포트폴리오 Vercel 배포 안내
 ├── 🙈 .gitignore             GitHub에 올리지 않을 파일 목록
 │
 ├── 📂 docs/                  참고 문서
@@ -22,7 +23,10 @@ claude-workspace/
 │   └── 📊 sales.csv          매출 데이터
 │
 ├── 📂 portfolio/             포트폴리오 웹페이지
-│   └── 🌐 index.html         더블클릭하면 브라우저에서 열림 (반응형)
+│   ├── 🌐 index.html         더블클릭하면 브라우저에서 열림 (반응형·다크모드)
+│   ├── 🚧 404.html           없는 주소로 들어왔을 때 안내 페이지
+│   ├── 🎨 favicon.svg        브라우저 탭 아이콘
+│   └── ⚙️ vercel.json        Vercel 배포 설정 (주소 정리·보안 규칙)
 │
 ├── 📂 scripts/               자동화 스크립트
 │   └── ⚙️ get-weather.ps1    광진구 날씨·미세먼지 가져오기
@@ -41,9 +45,10 @@ claude-workspace/
 | `README.md` | 폴더 안내도 | 구조가 바뀔 때 |
 | `CLAUDE.md` | Claude Code 행동 규칙 (보안·소통·작업 방식) | 나 |
 | `SECURITY.md` | 키가 샜을 때 따라 할 순서 | 필요할 때 |
+| `DEPLOY.md` | 포트폴리오를 Vercel로 인터넷에 공개하는 순서 (Root Directory = `portfolio`) | 배포 방법이 바뀔 때 |
 | `.gitignore` | 민감 파일·임시 파일이 GitHub에 올라가지 않게 막음 | 새 민감 파일이 생길 때 |
 | `docs/` | 이력서, 매출 데이터 등 참고 자료 | 나 |
-| `portfolio/index.html` | 포트폴리오 웹페이지 (경력·스킬·연락처) | 필요할 때 |
+| `portfolio/` | 포트폴리오 웹사이트 (경력·스킬) — Vercel이 **이 폴더만** 배포 | 필요할 때 |
 | `scripts/get-weather.ps1` | 날씨 가져오는 스크립트 — 작업 스케줄러 `광진구날씨`가 매일 9시 실행 (API 키 불필요) | 필요할 때 |
 | `tasks/todo.md` | 오늘 할 일 체크리스트 | 나 + Claude |
 | `tasks/progress.md` | 날짜별 작업 기록 (지우지 않음) | 나 + Claude |
