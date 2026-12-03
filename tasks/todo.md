@@ -128,3 +128,17 @@
   - 배포 후 점검: `/CLAUDE.md`, `/docs/resume.pdf` 주소가 404인지 확인
 - [x] 7. 확인: 브라우저 캡처(본문·404), `vercel.json` 형식 검사
 - [x] 8. 커밋 → GitHub 업로드 (Vercel은 GitHub에서 파일을 가져가므로 필요) → README·progress 기록
+
+---
+
+## 2026-12-03 — 포트폴리오 배경 검정 → 남색 (완료)
+
+대상: **다크모드 색만** 변경 (☀️ 라이트모드는 그대로). 남색 톤: **딥 네이비** (배경 #0b1628 · 카드 #12203a · 테두리 #24365a)
+바꿀 곳 3파일: `portfolio/index.html`, `portfolio/404.html`, `portfolio/favicon.svg`
+- 배경(--bg), 카드(--surface), 테두리(--line), 강조 배경(--accent-soft), 회색 글자(--muted)를 남색 계열로 맞춤
+- 브라우저 상단 색(theme-color), 탭 아이콘 배경도 같은 남색
+
+- [x] 1. 색 바꾸기 (3파일)
+- [x] 2. 확인: PC·휴대폰 캡처, 404·아이콘 캡처, 글자 대비(읽기 쉬운지) 수치 확인
+- [x] 3. 커밋 → GitHub 업로드 (Vercel 연결돼 있으면 자동으로 다시 배포됨)
+- [x] 4. `progress.md` 기록
