@@ -21,9 +21,11 @@
 | `index.html` | 포트폴리오 본문 (다크모드 기본, ☀️/🌙 전환 버튼) |
 | `404.html` | 없는 주소로 들어왔을 때 보이는 안내 페이지 |
 | `favicon.svg` | 브라우저 탭에 보이는 작은 아이콘 |
+| `build-config.mjs` | 배포할 때 방명록 연결 파일(`config.js`)을 만들어 주는 스크립트 |
 | `vercel.json` | Vercel 설정: 주소에서 `.html` 숨기기, 보안 규칙 |
 
-따로 설치하거나 빌드(변환)할 것이 없는 **순수 HTML 사이트**예요.
+따로 설치할 것은 없어요. 배포할 때 `build-config.mjs` 가 Vercel 환경변수로 방명록 연결 파일(`config.js`)만 만들어요.
+`.env.local` 과 `config.js` 는 GitHub에 올라가지 않으니, **Vercel에 환경변수를 직접 등록**해야 방명록이 작동해요.
 
 ---
 
@@ -51,9 +53,18 @@
 | **Project Name** | 예: `young-portfolio` | 주소가 `young-portfolio.vercel.app` 이 돼요 (이미 있는 이름이면 다른 이름) |
 | **Framework Preset** | `Other` | 특별한 도구 없이 만든 HTML이라서 |
 | **Root Directory** | **`portfolio`** ⭐ | **Edit** 클릭 → `portfolio` 폴더 선택 → Continue |
-| Build Command | 비워 두기 | 변환할 게 없음 |
+| **Build Command** | **`node build-config.mjs`** ⭐ | 방명록 연결 파일을 만듦 (Override 켜고 입력) |
 | Output Directory | 비워 두기 | |
-| Environment Variables | 비워 두기 | 이 사이트는 키·비밀번호가 필요 없어요 |
+| **Environment Variables** | 아래 2개 추가 ⭐ | 방명록 연결 정보 |
+
+**Environment Variables** 칸에 Key / Value를 하나씩 넣고 **Add**:
+
+| Key | Value |
+|-----|-------|
+| `SUPABASE_URL` | `portfolio/.env.local` 파일의 같은 줄 값 복사 |
+| `SUPABASE_ANON_KEY` | `portfolio/.env.local` 파일의 같은 줄 값 복사 (**anon 공개용 키만!**) |
+
+> 🔒 관리자용 `service_role` / `sb_secret_` 키를 넣으면 `build-config.mjs` 가 배포를 **일부러 실패**시켜요 (실수 방지 안전장치).
 
 다 됐으면 **Deploy** 클릭 → 1분 안에 🎉 축하 화면이 나오면 성공!
 
@@ -68,6 +79,9 @@
 | `https://내주소.vercel.app/docs/resume.pdf` | **404 페이지** |
 | `https://내주소.vercel.app/아무거나` | 404 페이지 + "포트폴리오로 돌아가기" 버튼 |
 | 휴대폰으로 주소 열기 | 한 줄 배치, 오른쪽 위에 ☀️ 버튼 |
+| 맨 아래 **방명록** | 글 목록이 보이고, 글을 남길 수 있음 |
+
+> 방명록에 **"방명록 준비 중이에요"** 가 보이면 → 환경변수가 빠진 거예요. Settings → **Environment Variables** 에 2개 추가 후 **Redeploy**.
 
 🚨 **`CLAUDE.md`나 `resume.pdf` 내용이 보이면** → Root Directory 설정이 빠진 거예요.
 Vercel 프로젝트 → **Settings** → **Build and Deployment**(또는 General) → **Root Directory** 를 `portfolio` 로 바꾸고

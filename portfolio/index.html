@@ -156,12 +156,45 @@
 
   footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.85rem; text-align: center; }
 
+  /* 방명록 */
+  .gb { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+  .gb-form {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; display: grid; gap: 14px; position: sticky; top: 84px;
+  }
+  .gb-form label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; }
+  .gb-form input, .gb-form textarea {
+    width: 100%; font: inherit; font-size: 0.95rem; color: var(--text);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    transition: border-color .15s ease;
+  }
+  .gb-form textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+  .gb-form input:focus, .gb-form textarea:focus { outline: none; border-color: var(--accent); }
+  .gb-form .hint { display: flex; justify-content: space-between; gap: 12px; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+  .gb-form .hint #gbCount { white-space: nowrap; flex-shrink: 0; }
+  .gb-form .btn { justify-content: center; cursor: pointer; font: inherit; font-weight: 700; }
+  .gb-form .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .gb-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .gb-status { font-size: 0.86rem; color: var(--muted); min-height: 1.4em; }
+  .gb-status.ok { color: var(--accent); }
+  .gb-status.err { color: #f87171; }
+  :root[data-theme="light"] .gb-status.err { color: #b91c1c; }
+  .gb-list { list-style: none; display: grid; gap: 12px; }
+  .gb-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .gb-item .who { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .gb-item .who b { font-size: 0.98rem; }
+  .gb-item time { font-size: 0.8rem; color: var(--muted); }
+  .gb-item p { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .gb-empty { color: var(--muted); padding: 28px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); }
+
   /* 반응형 */
   @media (max-width: 860px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
     .skills { grid-template-columns: repeat(2, 1fr); }
     .job { grid-template-columns: 1fr; gap: 12px; }
     .contact-box { grid-template-columns: 1fr; padding: 32px; }
+    .gb { grid-template-columns: 1fr; }
+    .gb-form { position: static; }
   }
   @media (max-width: 560px) {
     .nav ul { display: none; }
@@ -186,6 +219,7 @@
       <ul>
         <li><a href="#career">경력</a></li>
         <li><a href="#skills">스킬</a></li>
+        <li><a href="#guestbook">방명록</a></li>
       </ul>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="라이트모드로 전환" title="라이트모드로 전환">☀️</button>
     </div>
@@ -293,6 +327,34 @@
     </div>
   </section>
 
+  <!-- 방명록 -->
+  <section id="guestbook">
+    <div class="wrap">
+      <div class="sec-head">
+        <small>Guestbook</small>
+        <h2>방명록</h2>
+      </div>
+      <div class="gb">
+        <form class="gb-form" id="gbForm" novalidate>
+          <label>이름
+            <input type="text" name="name" id="gbName" maxlength="30" autocomplete="nickname" placeholder="이름 또는 닉네임" required>
+          </label>
+          <label>메시지
+            <textarea name="content" id="gbContent" maxlength="500" placeholder="응원·피드백 한마디 남겨 주세요" required></textarea>
+            <span class="hint"><span>연락처 등 개인정보는 적지 마세요 (누구나 볼 수 있어요)</span><span id="gbCount">0 / 500</span></span>
+          </label>
+          <!-- 사람에게는 안 보이는 칸: 스팸 로봇이 채우면 무시 -->
+          <div class="gb-trap" aria-hidden="true"><label>웹사이트<input type="text" name="website" id="gbTrap" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="btn primary" id="gbSubmit">남기기</button>
+          <p class="gb-status" id="gbStatus" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="gb-list" id="gbList" aria-live="polite">
+          <li class="gb-empty">불러오는 중…</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -317,6 +379,141 @@
       paint();
     });
     paint();
+  })();
+</script>
+
+<!-- 방명록 연결 정보: build-config.mjs 가 .env.local(또는 Vercel 환경변수)로 만들어 주는 파일 -->
+<script src="config.js"></script>
+<script>
+  // 📝 방명록: Supabase REST API로 messages 테이블 읽기·쓰기 (외부 라이브러리 없음)
+  (function () {
+    var cfg = window.GUESTBOOK_CONFIG;
+    var form = document.getElementById('gbForm');
+    var nameEl = document.getElementById('gbName');
+    var contentEl = document.getElementById('gbContent');
+    var trapEl = document.getElementById('gbTrap');
+    var countEl = document.getElementById('gbCount');
+    var submitEl = document.getElementById('gbSubmit');
+    var statusEl = document.getElementById('gbStatus');
+    var listEl = document.getElementById('gbList');
+    var COOLDOWN_MS = 20000; // 연속 작성 방지 (20초)
+
+    function setStatus(text, kind) {
+      statusEl.textContent = text;
+      statusEl.className = 'gb-status' + (kind ? ' ' + kind : '');
+    }
+    function showEmpty(text) {
+      listEl.innerHTML = '';
+      var li = document.createElement('li');
+      li.className = 'gb-empty';
+      li.textContent = text;
+      listEl.appendChild(li);
+    }
+
+    if (!cfg || !cfg.url || !cfg.anonKey) {
+      showEmpty('방명록 준비 중이에요.');
+      submitEl.disabled = true;
+      return;
+    }
+
+    var endpoint = cfg.url + '/rest/v1/messages';
+    var headers = { apikey: cfg.anonKey, 'Content-Type': 'application/json' };
+    if (cfg.anonKey.indexOf('eyJ') === 0) headers.Authorization = 'Bearer ' + cfg.anonKey;
+
+    var timeFmt = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit'
+    });
+
+    // 방문자 글은 textContent로만 넣음 → 메시지에 코드가 들어 있어도 실행되지 않음
+    function renderItem(m) {
+      var li = document.createElement('li');
+      li.className = 'gb-item';
+      var who = document.createElement('div');
+      who.className = 'who';
+      var b = document.createElement('b');
+      b.textContent = m.name;
+      var t = document.createElement('time');
+      t.dateTime = m.created_at;
+      t.textContent = timeFmt.format(new Date(m.created_at));
+      var p = document.createElement('p');
+      p.textContent = m.content;
+      who.appendChild(b); who.appendChild(t);
+      li.appendChild(who); li.appendChild(p);
+      return li;
+    }
+
+    function friendlyError(res, body) {
+      if (!res) return '인터넷 연결을 확인해 주세요.';
+      if (body && (body.code === 'PGRST205' || body.code === '42P01')) return '방명록 테이블이 아직 없어요. (관리자: SQL 실행 필요)';
+      if (body && body.code === '23514') return '이름은 1~30자, 메시지는 1~500자로 적어 주세요.';
+      return '잠시 후 다시 시도해 주세요. (오류 ' + res.status + ')';
+    }
+
+    function request(url, options) {
+      return fetch(url, options).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (body) {
+          if (!res.ok) { var e = new Error('http'); e.res = res; e.body = body; throw e; }
+          return body;
+        });
+      });
+    }
+
+    function load() {
+      request(endpoint + '?select=id,name,content,created_at&order=created_at.desc&limit=50', { headers: headers })
+        .then(function (rows) {
+          if (!rows || !rows.length) { showEmpty('아직 남겨진 글이 없어요. 첫 글을 남겨 주세요!'); return; }
+          listEl.innerHTML = '';
+          rows.forEach(function (m) { listEl.appendChild(renderItem(m)); });
+        })
+        .catch(function (e) {
+          console.error('방명록 불러오기 실패', e.body || e);
+          showEmpty(friendlyError(e.res, e.body));
+        });
+    }
+
+    contentEl.addEventListener('input', function () {
+      countEl.textContent = contentEl.value.length + ' / 500';
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = nameEl.value.trim();
+      var content = contentEl.value.trim();
+
+      if (trapEl.value) { form.reset(); setStatus('남겨 주셔서 감사해요!', 'ok'); return; } // 스팸 로봇
+      if (!name || name.length > 30) { setStatus('이름을 1~30자로 적어 주세요.', 'err'); nameEl.focus(); return; }
+      if (!content || content.length > 500) { setStatus('메시지를 1~500자로 적어 주세요.', 'err'); contentEl.focus(); return; }
+
+      var last = 0;
+      try { last = Number(localStorage.getItem('gbLastPost')) || 0; } catch (e) {}
+      var wait = COOLDOWN_MS - (Date.now() - last);
+      if (wait > 0) { setStatus(Math.ceil(wait / 1000) + '초 뒤에 다시 남길 수 있어요.', 'err'); return; }
+
+      submitEl.disabled = true;
+      setStatus('남기는 중…');
+      request(endpoint, {
+        method: 'POST',
+        headers: Object.assign({ Prefer: 'return=representation' }, headers),
+        body: JSON.stringify({ name: name, content: content })
+      })
+        .then(function (rows) {
+          try { localStorage.setItem('gbLastPost', String(Date.now())); } catch (e) {}
+          contentEl.value = '';
+          countEl.textContent = '0 / 500';
+          setStatus('남겨 주셔서 감사해요!', 'ok');
+          var empty = listEl.querySelector('.gb-empty');
+          if (empty) empty.remove();
+          if (rows && rows[0]) listEl.insertBefore(renderItem(rows[0]), listEl.firstChild);
+          else load();
+        })
+        .catch(function (e) {
+          console.error('방명록 작성 실패', e.body || e);
+          setStatus(friendlyError(e.res, e.body), 'err');
+        })
+        .then(function () { submitEl.disabled = false; });
+    });
+
+    load();
   })();
 </script>
 
