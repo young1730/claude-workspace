@@ -71,22 +71,39 @@
 
 ---
 
-## 2026-12-02 — claude-workspace를 GitHub에 올리기 (계획 · 승인 대기)
+## 2026-12-02 — claude-workspace를 GitHub에 올리기 (완료)
 
 대상: `~/claude-workspace` → GitHub `young1730/claude-workspace` (**private**, 이름 사용 가능 확인됨)
 사전 점검: 키·비밀번호 패턴 없음 ✅ / 포트폴리오 연락처는 예시 값(example.com, 010-1234-5678) / `.env`·SSH 키는 폴더에 없음
 
-- [ ] 1. `.gitignore` 작성 (git 시작 **전에** 먼저)
+- [x] 1. `.gitignore` 작성 (git 시작 **전에** 먼저)
   - 민감 파일: `.env*`, `*.key`, `*.pem`, `id_rsa*`, `*credentials*`, `secrets/`
   - 백업·임시: `*.bak`, `*.tmp`, `Thumbs.db`, `desktop.ini`
   - 미리보기 캡처: `portfolio/_preview/` (확인용 사진이라 올리지 않음)
   - 자동 생성 기록: `weather.txt` (매일 바뀜)
-  - 개인 문서: `docs/resume.pdf` → **사용자 선택에 따름**
-- [ ] 2. `README.md` 폴더 구조 정리 (기존 파일은 `README.md.bak`으로 백업 후 수정)
+  - 개인 문서: `docs/resume.pdf` → 사용자 선택: **포함** (private 레포)
+- [x] 2. `README.md` 폴더 구조 정리 (기존 파일은 `README.md.bak`으로 백업 후 수정)
   - 폴더 트리 + 폴더별 설명 표, GitHub에 안 올라가는 파일 안내
-- [ ] 3. git 시작: `git init -b main`, 작성자 정보는 **이 폴더에만** 설정
+- [x] 3. git 시작: `git init -b main`, 작성자 정보는 **이 폴더에만** 설정
   - 이름: Young / 이메일: GitHub 비공개용 주소(`…@users.noreply.github.com`) → 실제 메일 노출 안 됨
-- [ ] 4. 올라갈 파일 목록 미리 보여드리기 (`git add` 후 `git status`) → 민감 파일 없는지 재확인
-- [ ] 5. 첫 커밋: `Initial setup`
-- [ ] 6. GitHub private 레포 생성 + 업로드: `gh repo create claude-workspace --private --source . --push`
-- [ ] 7. 확인: GitHub에서 private 여부·파일 목록 확인, `progress.md`에 기록
+- [x] 4. 올라갈 파일 목록 미리 보여드리기 (`git add` 후 `git status`) → 민감 파일 없는지 재확인
+- [x] 5. 첫 커밋: `Initial setup`
+- [x] 6. GitHub private 레포 생성 + 업로드: `gh repo create claude-workspace --private --source . --push`
+- [x] 7. 확인: GitHub에서 private 여부·파일 목록 확인, `progress.md`에 기록
+
+---
+
+## 2026-12-03 — 포트폴리오 다크모드 (완료)
+
+현재 상태: `portfolio/index.html`에 다크모드 색이 이미 있음. 다만 **기기가 다크모드일 때만** 자동으로 켜짐.
+변경 방식: **전환 버튼 추가** — 기본은 다크, 메뉴의 🌙/☀️ 버튼으로 밝게 전환 (선택은 브라우저에 기억)
+작업 기록(todo/progress)도 별도 커밋으로 함께 업로드 (사용자 선택)
+
+- [x] 1. 새 브랜치 만들기: `git switch -c dark-mode` (main은 그대로 둠)
+- [x] 2. `portfolio/index.html` 색 설정 수정 (선택한 방식대로)
+- [x] 3. 브라우저로 PC(1366px) / 휴대폰(390px) 화면 캡처해서 확인
+- [x] 4. 브랜치에 커밋 — **`portfolio/index.html`만** 포함
+  - `docs/resume.pdf`(누가 바꿨는지 모름)는 커밋하지 않음
+- [x] 5. main으로 돌아와 머지: `git merge dark-mode`
+- [x] 6. GitHub 업로드: `git push origin main` → GitHub에서 확인
+- [x] 7. `progress.md`에 기록

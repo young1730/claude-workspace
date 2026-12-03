@@ -41,3 +41,22 @@
 - 로그인 완료 (사용자가 새 PowerShell 창에서 `gh auth login` 직접 실행)
 - 확인: `gh auth status` → github.com 로그인됨, 프로토콜 https, 토큰은 Windows 자격 증명 관리자(keyring)에 저장
 - 참고: 기존 Claude Code 창은 설치 전에 열려서 `gh`를 못 찾음 → Claude Code 재시작 전까지는 전체 경로(`C:\Program Files\GitHub CLI\gh.exe`)로 실행
+
+## 2026-12-02 — claude-workspace GitHub 업로드
+
+- `.gitignore` 작성 — 민감 파일(.env, *.key, *.pem, id_rsa, credentials), 백업(*.bak), `portfolio/_preview/`, `weather.txt` 제외
+- `README.md` 정리 (기존 파일은 `README.md.bak`으로 백업) — 폴더 트리, 설명 표, "GitHub에 안 올라가는 파일" 표 추가
+- `git init -b main`, 작성자 Young / GitHub 비공개 이메일(noreply) — 이 폴더에만 설정
+- `docs/resume.pdf` 포함 (사용자 선택)
+- 첫 커밋 `Initial setup` (a0a2c4a, 파일 10개) → `gh repo create --private --push`
+- 확인: https://github.com/young1730/claude-workspace — PRIVATE, main 브랜치, 파일 10개 일치, 민감 파일 없음
+
+## 2026-12-03 — 포트폴리오 다크모드 + 전환 버튼
+
+- `dark-mode` 브랜치에서 작업 → main에 머지(fast-forward) → GitHub 업로드
+- `portfolio/index.html`: 기본을 다크모드로 변경, 메뉴 오른쪽에 ☀️/🌙 전환 버튼 추가 (사용자 선택: 전환 버튼 방식)
+  - 선택한 모드는 브라우저(localStorage)에 기억, 화면 그리기 전에 적용해 깜빡임 없음
+  - 휴대폰에서는 메뉴 글자는 숨고 버튼만 보임
+- 확인: Edge headless로 PC 1366px / 휴대폰 390px × 다크·라이트 캡처 4장, 버튼 클릭 테스트(아이콘 전환·저장 정상)
+- 커밋 c6fd95c (포트폴리오) + 작업 기록 커밋. `docs/resume.pdf` 변경은 출처 확인 전이라 커밋 안 함
+- `dark-mode` 브랜치는 내 컴퓨터에 남겨둠 (삭제 여부 사용자 확인 필요)
