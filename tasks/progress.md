@@ -83,3 +83,18 @@
 - 사용자 선택: 딥 네이비 — 배경 #0b1628, 카드 #12203a, 테두리 #24365a (+ 강조 배경 #113038, 회색 글자 #9aa8bf, 본문 글자 #e8edf6)
 - 바꾼 파일: `portfolio/index.html`, `portfolio/404.html`, `portfolio/favicon.svg` (theme-color 포함). 라이트모드는 그대로
 - 확인: 글자 대비 8개 조합 모두 WCAG 기준 4.5 이상(최저 6.7), PC·휴대폰·404·아이콘 캡처 정상
+
+## 2026-12-03 — 포트폴리오 방명록 (Supabase)
+
+- DB: `messages` (id, name 1~30자, content 1~500자, created_at 자동) — 숨김 기능 없음(사용자 요청). RLS: 누구나 읽기·쓰기, 수정·삭제 불가, 쓰기는 name·content 칸만
+  - `supabase/messages.sql`(생성), `supabase/messages-reset.sql`(지우고 다시 만들기)
+  - 처음엔 이전 설계(guestbook·message·is_hidden)로 만들어져 칸 이름 불일치 → 사용자가 reset SQL 실행해 해결
+- 연결 정보: `portfolio/.env.local` (gitignore 확인) → `portfolio/build-config.mjs`가 `config.js` 생성. service_role/secret 키는 거부(테스트 완료)
+- 로컬 서버: `node scripts/dev-portfolio.mjs` → http://localhost:3000 (.env.local·상위 폴더 접근 차단 확인)
+- 화면: 포트폴리오 맨 아래 폼(이름·메시지·글자 수·개인정보 안내·스팸 함정칸·20초 연속작성 방지) + 최신순 50개 목록, 메뉴에 '방명록'
+- 테스트 통과: 읽기/쓰기, 작성시간·글번호 조작 차단, 501자·공백 이름 차단, 수정·삭제 차단, 폼 작성, XSS(코드가 글자로만 표시), 한국 시간 표시, PC·휴대폰 캡처
+  - 휴대폰에서 글자 수 표시 줄바꿈 → 한 줄로 수정
+- 이 PC는 Somansa 보안 프로그램이 HTTPS 검사 → 터미널은 `curl --ssl-no-revoke` / `node --use-system-ca`로 접속(인증서 검증 유지). 브라우저는 문제없음
+- 테스트 글 2개(id 1·2, "삭제 예정")가 DB에 남아 있음 → 사용자가 Table Editor에서 삭제
+- `DEPLOY.md`: Build Command `node build-config.mjs`, Vercel 환경변수 2개 추가 / README 업데이트
+- 커밋·GitHub 업로드는 안 함 (요청에 없음)

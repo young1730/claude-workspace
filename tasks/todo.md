@@ -142,3 +142,30 @@
 - [x] 2. 확인: PC·휴대폰 캡처, 404·아이콘 캡처, 글자 대비(읽기 쉬운지) 수치 확인
 - [x] 3. 커밋 → GitHub 업로드 (Vercel 연결돼 있으면 자동으로 다시 배포됨)
 - [x] 4. `progress.md` 기록
+
+---
+
+## 2026-12-03 — 포트폴리오 방명록 (Supabase) (완료 · 커밋 안 함)
+
+연결: Supabase 프로젝트 `hdugicrcryzgrmafdxgg` / anon 키(공개용, role=anon 확인) → `portfolio/.env.local`에만 저장
+테이블: `messages` (id, name, content, created_at) — 누구나 읽기·쓰기, 수정·삭제는 불가(관리는 대시보드에서)
+
+- [x] 1. `supabase/messages.sql` 새 파일 — 테이블 + 보안 정책(RLS)
+  - 글자 수 제한(이름 1~30, 메시지 1~500), 작성 시간은 DB가 자동 기록(조작 불가)
+  - 👉 **사용자가** Supabase → SQL Editor에 붙여넣고 Run (anon 키로는 테이블을 만들 수 없음)
+- [x] 2. `portfolio/.env.local` 새 파일 — `SUPABASE_URL`, `SUPABASE_ANON_KEY`
+  - `.gitignore`에 `.env.local`, `portfolio/config.js` 명시적으로 추가 + `git check-ignore`로 확인
+- [x] 3. `portfolio/build-config.mjs` 새 파일 — `.env.local`(내 컴퓨터) 또는 Vercel 환경변수 → `config.js` 생성
+  - 안전장치: 관리자 키(service_role)를 넣으면 **거부**하고 멈춤
+- [x] 4. `scripts/dev-portfolio.mjs` 새 파일 — 명령 하나로 config 만들고 http://localhost:3000 에서 미리보기
+- [x] 5. `portfolio/index.html` 맨 아래 방명록 섹션 (외부 라이브러리 없이 Supabase REST API 직접 호출)
+  - 폼: 이름, 메시지(글자 수 표시), "개인정보는 적지 마세요" 안내, 보내는 중 버튼 잠금
+  - 리스트: 최신순 50개, 한국 시간 표시, 방문자 글은 `textContent`로 넣음(악성 코드 실행 방지)
+  - 상태 안내: 불러오는 중 / 아직 글 없음 / 오류 / 설정 없음 / 메뉴에 '방명록' 추가
+- [x] 6. 테스트 (1번 실행 후)
+  - 읽기 OK, 쓰기 OK(테스트 글 1~2개 → 대시보드에서 지우는 법 안내)
+  - 막혀야 하는 것: 작성 시간 조작, 남의 글 수정·삭제, 501자 메시지
+  - 화면: PC·휴대폰 캡처, 폼으로 실제 글 남기기
+- [x] 7. `DEPLOY.md`(Vercel 환경변수·빌드 명령 추가), `README.md`, `progress.md` 기록
+- 커밋·GitHub 업로드는 이번 요청에 없어서 **하지 않음** (원하시면 따로)
+- 참고: 이 PC에 Somansa 보안 프로그램이 HTTPS를 검사함 → Node는 `--use-system-ca`, curl은 `--ssl-no-revoke`로 연결 (인증서 검사는 유지). 브라우저는 문제없음 확인
