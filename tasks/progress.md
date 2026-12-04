@@ -98,3 +98,14 @@
 - 테스트 글 2개(id 1·2, "삭제 예정")가 DB에 남아 있음 → 사용자가 Table Editor에서 삭제
 - `DEPLOY.md`: Build Command `node build-config.mjs`, Vercel 환경변수 2개 추가 / README 업데이트
 - 커밋·GitHub 업로드는 안 함 (요청에 없음)
+
+## 2026-12-04 — 이력서 push · Vercel 방명록 배포 문제 해결
+
+- 로컬 개발 서버 실행(`node scripts/dev-portfolio.mjs`) → http://localhost:3000 응답 200 확인
+- `docs/resume.pdf` 새 버전 커밋·push (`ac2b092 Update resume`) — 저장소가 PUBLIC임을 알리고 사용자 확인 후 진행
+- 문제: 배포 사이트 방명록이 "방명록 준비 중이에요." (로컬은 테스트 글이 보임)
+  - 원인 1: Vercel Build Command 미설정 → `build-config.mjs`가 안 돌아 `config.js` 없음(404). 빌드 로그가 21~45ms로 끝나고 `config.js 생성` 줄 없음
+  - 원인 2: Build Command를 켜자 `STATIC_BUILD_NO_OUT_DIR`(public 폴더 없음) 에러 → Output Directory를 `.`으로 Override
+  - 사용자가 Vercel 설정 수정·재배포 → 방명록 정상 표시. 공개 주소 `/config.js` 200 + 로컬과 같은 Supabase URL 확인
+- `DEPLOY.md`: Output Directory "비워 두기" → "`.` (Override)"로 수정, 실패 에러 이름 설명 추가
+- 참고: 배포 주소 중 `-xxxx-young1730.vercel.app` 형태는 Vercel 로그인으로 보호됨 → 터미널로 내용 확인 불가, 대표 주소(`...-peach.vercel.app`)로 확인

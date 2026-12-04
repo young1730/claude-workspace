@@ -54,7 +54,7 @@
 | **Framework Preset** | `Other` | 특별한 도구 없이 만든 HTML이라서 |
 | **Root Directory** | **`portfolio`** ⭐ | **Edit** 클릭 → `portfolio` 폴더 선택 → Continue |
 | **Build Command** | **`node build-config.mjs`** ⭐ | 방명록 연결 파일을 만듦 (Override 켜고 입력) |
-| Output Directory | 비워 두기 | |
+| **Output Directory** | **`.`** (마침표 하나) ⭐ | Override 켜고 입력. 비워 두면 Vercel이 `public` 폴더를 찾다가 배포가 실패해요 (`STATIC_BUILD_NO_OUT_DIR` 에러) |
 | **Environment Variables** | 아래 2개 추가 ⭐ | 방명록 연결 정보 |
 
 **Environment Variables** 칸에 Key / Value를 하나씩 넣고 **Add**:
