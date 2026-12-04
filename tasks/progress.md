@@ -109,3 +109,4 @@
   - 사용자가 Vercel 설정 수정·재배포 → 방명록 정상 표시. 공개 주소 `/config.js` 200 + 로컬과 같은 Supabase URL 확인
 - `DEPLOY.md`: Output Directory "비워 두기" → "`.` (Override)"로 수정, 실패 에러 이름 설명 추가
 - 참고: 배포 주소 중 `-xxxx-young1730.vercel.app` 형태는 Vercel 로그인으로 보호됨 → 터미널로 내용 확인 불가, 대표 주소(`...-peach.vercel.app`)로 확인
+- 저장소 공개 상태 문서 정정: `README.md`(6~7줄)·`DEPLOY.md`(45~46줄)의 "private" → 실제 상태 **public** + 저장소 주소(`github.com/young1730/claude-workspace`) 표기. DEPLOY.md엔 private으로 바꿔도 Vercel 배포 영향 없음 안내 추가 (`40e35d6`)
