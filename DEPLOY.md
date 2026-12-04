@@ -42,7 +42,8 @@
 2. **Import Git Repository** 목록에 `claude-workspace` 가 보이면 **Import** 클릭
    - 안 보이면: **Adjust GitHub App Permissions**(또는 Configure GitHub App) 클릭
      → **Only select repositories** 선택 → `claude-workspace` 만 체크 → **Save**
-   - 저장소는 **private 그대로** 둬도 됩니다. Vercel만 읽을 수 있어요.
+   - 실제 저장소: **`github.com/young1730/claude-workspace`** — 현재 **public**(누구나 볼 수 있음)이에요.
+     Vercel 배포는 private이어도 되니, GitHub에 `portfolio/` 밖의 파일(`CLAUDE.md`, `docs/resume.pdf` 등)까지 공개하고 싶지 않으면 저장소를 private으로 바꿔도 배포에는 영향이 없어요.
 
 ## 3단계. 배포 설정 (여기가 핵심!)
 

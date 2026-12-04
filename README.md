@@ -3,7 +3,8 @@
 Claude Code와 함께 작업하는 **메인 폴더**입니다.
 이 문서 하나만 보면 어떤 파일이 어디에 있고, 무엇에 쓰는지 알 수 있습니다.
 
-> 🔒 이 저장소는 **private**(나만 볼 수 있음)입니다.
+> 🌐 이 저장소(**`github.com/young1730/claude-workspace`**)는 현재 **public**(누구나 볼 수 있음)입니다.
+> `portfolio/` 밖의 파일(`CLAUDE.md`, `docs/resume.pdf` 등)도 GitHub에서 보여요. 키 파일(`.env`, `.env.local`, `config.js`)은 `.gitignore`로 올라가지 않아요.
 
 ---
 
